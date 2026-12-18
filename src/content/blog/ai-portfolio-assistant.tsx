@@ -1,6 +1,5 @@
 const CONTACT_URL = `${import.meta.env.BASE_URL}contact/`;
 const PROJECT_URL = `${import.meta.env.BASE_URL}work/supportforge-ai-assistant/`;
-const ETSY_SHOP_URL = 'https://nextgenwebs.etsy.com';
 
 export default function AiPortfolioAssistantContent() {
   return (
@@ -18,7 +17,7 @@ export default function AiPortfolioAssistantContent() {
         The assistant is not a free-form chatbot bolted onto the site. The backend uses a specific NextGenWebs knowledge file that describes the brand, services, template categories, portfolio projects, contact CTA and safety limits. That matters because a public assistant should not invent products, private client details, prices, sales results or unpublished Etsy links.
       </p>
       <p className="mb-6">
-        When a visitor asks about templates, the assistant can explain the kinds of templates NextGenWebs builds and point to the real shop-level Etsy page. It does not fabricate a product URL. When someone asks about price, it explains that pricing depends on scope, pages, features, integrations, content readiness and launch support, then routes them to the contact page for a quote.
+        When a visitor asks about templates, the assistant can explain the kinds of templates NextGenWebs builds and point visitors to Services & Pricing. It does not fabricate a product URL. When someone asks about price, it explains that pricing depends on scope, pages, features, integrations, content readiness and launch support, then routes them to the contact page for a quote.
       </p>
 
       <h2 id="architecture" className="mt-10 border-b border-white/10 pb-2 text-2xl font-bold text-white">The architecture</h2>
@@ -55,7 +54,7 @@ export default function AiPortfolioAssistantContent() {
         The same architecture works for service businesses, coaches, ecommerce stores, SaaS founders, wellness brands and product companies. The knowledge base can be changed to cover services, FAQs, setup steps, support rules, disclaimers and contact routes. The interface can be branded for the business. The backend can stay server-side so API keys never appear in the browser.
       </p>
       <p className="mb-6">
-        If you want a template starting point, browse the NextGenWebs Etsy shop when products are available: <a href={ETSY_SHOP_URL} target="_blank" rel="noreferrer" className="font-semibold text-primary-400 hover:text-primary-300">NextGenWebs on Etsy</a>. If you want a custom build, the best route is the contact page.
+        If you want a similar starting point or a new build, <a href={import.meta.env.BASE_URL + "services/"} className="font-semibold text-primary-400 hover:text-primary-300">see Services &amp; Pricing</a>.
       </p>
       <p className="mb-6">
         <a href={CONTACT_URL} className="font-semibold text-primary-400 hover:text-primary-300">Request a custom AI assistant build →</a>

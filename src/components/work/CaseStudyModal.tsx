@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Check, ExternalLink, Image as ImageIcon,
-  Mail, MessageCircle, Play, ShoppingBag, Box, X,
+  Mail, MessageCircle, Play, Box, X,
 } from 'lucide-react';
 import type { Project } from '../../pages/WorkPage';
 import ErrorBoundary from '../ErrorBoundary';
@@ -265,7 +265,6 @@ export default function CaseStudyModal({ project, slug, onClose, onPrev, onNext 
                     <dt className="text-xs text-slate-500">Delivery</dt>
                     <dd className="font-medium text-white">
                       {project.title === 'CraftBill — Angular SaaS' ? 'Educational browser demo' : project.status ? 'Source project · deployment pending' : internal ? 'Case study page' : 'Live demo site'}
-                      {project.etsyUrl ? ' · Template on Etsy' : ''}
                     </dd>
                   </div>
                   <div>
@@ -349,11 +348,6 @@ export default function CaseStudyModal({ project, slug, onClose, onPrev, onNext 
                 Live site <ExternalLink size={13} />
               </a>
             )}
-            {project.etsyUrl && (
-              <a href={project.etsyUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-orange-300 hover:text-orange-200">
-                <ShoppingBag size={13} /> {project.etsyCtaLabel ?? 'Buy template'}
-              </a>
-            )}
             <Link to={`/work/${slug}/`} onClick={onClose} className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-slate-400 hover:text-white">
               Full details page
             </Link>
@@ -362,13 +356,13 @@ export default function CaseStudyModal({ project, slug, onClose, onPrev, onNext 
 
         {/* Conversion footer: always visible */}
         <div className="flex flex-col gap-3 border-t border-white/10 bg-slate-950/95 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="hidden text-sm text-slate-400 sm:block">Want something like this for your business?</p>
+          <p className="text-sm text-slate-400">Work example only. I can build something similar for your business.</p>
           <div className="flex flex-wrap items-center gap-2">
-            <Link to="/contact" onClick={onClose} className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-black transition-colors hover:bg-slate-200">
-              Get a free quote <ArrowRight size={14} />
-            </Link>
+            <a href={whatsappLink("Hi Iederees! I saw your " + project.title + " project. I’d like a quote for a new build or a similar feature for my business.")} className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-black transition-colors hover:bg-slate-200">
+              Request a similar build <ArrowRight size={14} />
+            </a>
             <a href={hireMailto(enquirySubject, enquiryBody)} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
-              <Mail size={14} /> Hire me
+              <Mail size={14} /> Email about a similar build
             </a>
             <a href={whatsappLink(`Hi Iederees! I saw your "${project.title}" project and I'd like to chat about something similar.`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
               <MessageCircle size={14} /> <span className="sr-only sm:not-sr-only">WhatsApp</span>
@@ -379,11 +373,6 @@ export default function CaseStudyModal({ project, slug, onClose, onPrev, onNext 
             ) : (
               <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 px-2 py-2.5 text-sm font-semibold text-slate-300 hover:text-white">
                 Live site <ExternalLink size={13} />
-              </a>
-            )}
-            {project.etsyUrl && (
-              <a href={project.etsyUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 px-2 py-2.5 text-sm font-semibold text-orange-300 hover:text-orange-200">
-                <ShoppingBag size={13} /> {project.etsyCtaLabel ?? 'Buy template'}
               </a>
             )}
             <Link to={`/work/${slug}/`} onClick={onClose} className="inline-flex items-center gap-1.5 px-2 py-2.5 text-sm font-semibold text-slate-400 hover:text-white">

@@ -1,4 +1,4 @@
-import { Sparkles, Twitter, Instagram, Youtube, ShoppingBag } from 'lucide-react';
+import { Sparkles, Twitter, Instagram, Youtube } from 'lucide-react';
 
 /** Shared footer used on every route, extracted verbatim from the original App.tsx footer. */
 export default function SiteFooter() {
@@ -20,9 +20,7 @@ export default function SiteFooter() {
           <a href="https://youtube.com/channel/uc3cd_ossaxmwdtvfvxgxwgw" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-white transition-colors flex items-center gap-2 text-sm">
             <Youtube size={16} /> YouTube
           </a>
-          <a href="https://nextgenwebs.etsy.com" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-white transition-colors flex items-center gap-2 text-sm">
-            <ShoppingBag size={16} /> Etsy Shop
-          </a>
+          <a href={import.meta.env.BASE_URL + "services/"} className="text-slate-400 hover:text-white transition-colors text-sm">Services &amp; Pricing</a>
         </div>
 
         <p className="text-xs text-slate-600">© 2026 NextGenWebs · Premium Web Design</p>

@@ -13,9 +13,6 @@ export interface Project {
   description: string;
   tags: string[];
   liveUrl: string;
-  etsyUrl?: string;
-  /** Short label for the Etsy CTA button on the grid card. Defaults to 'Buy Template'. */
-  etsyCtaLabel?: string;
   featured?: boolean;
   coverImage?: string;
   previewVideoMp4?: string;
@@ -259,11 +256,8 @@ export const projects: Project[] = [
     title: 'Qualified Lead Research and Prospecting Blueprint',
     category: 'Data',
     description: 'A custom prospecting strategy product and fictionalised case study that turns a vague target market into an ICP, qualification criteria, public-research workflow, lead scorecard and reusable workbook.',
-    tags: ['Lead Research', 'ICP', 'Prospecting', 'Lead Scoring', 'Workbook', 'Etsy Product'],
+    tags: ['Lead Research', 'ICP', 'Prospecting', 'Lead Scoring', 'Workbook'],
     liveUrl: import.meta.env.BASE_URL + 'projects/qualified-lead-research/',
-    // TODO: Replace after the final Etsy draft listing is created. Do not create or edit the listing in this stage.
-    etsyUrl: 'https://nextgenwebs.etsy.com?placeholder=qualified-lead-research-listing-url',
-    etsyCtaLabel: 'Buy Blueprint',
     coverImage: import.meta.env.BASE_URL + 'projects/qualified-lead-research/01-main-product-promise.svg',
     previewVideoMp4: import.meta.env.BASE_URL + 'projects/qualified-lead-research/preview.mp4',
     previewVideoWebm: import.meta.env.BASE_URL + 'projects/qualified-lead-research/preview.webm',
@@ -281,7 +275,7 @@ export const projects: Project[] = [
     ],
     featured: true,
     toolBadge: 'Custom Prospecting Blueprint',
-    toolHighlight: 'A made-to-order strategy product: buyer questionnaire, personalised ICP, qualification and disqualification rules, public-source research workflow, scorecard, outreach angle themes, workbook and PDF report. Placeholder Etsy URL only until the draft listing exists.',
+    toolHighlight: 'A made-to-order strategy product: buyer questionnaire, personalised ICP, qualification and disqualification rules, public-source research workflow, scorecard, outreach angle themes, workbook and PDF report.',
     features: [
       'Fictionalised Northstar Growth Studio case study with confidentiality disclosure',
       'Ideal prospect definition for smaller online community owners',
@@ -299,11 +293,10 @@ export const projects: Project[] = [
     description: 'A custom AI assistant template that helps businesses answer website visitor questions using a controlled knowledge base, branded chat UI, lead-routing prompts, and safe escalation rules.',
     tags: ['AI Assistant', 'Node.js', 'Express', 'OpenAI', 'Knowledge Base', 'Support Automation', 'Lead Routing', 'Mobile UI'],
     liveUrl: 'https://iederees-create.github.io/3D-Portfolio/?assistant=open',
-    etsyUrl: 'https://www.etsy.com/listing/4539479674',
     ...projectMedia('supportforge-ai', 'SupportForge AI Assistant'),
     featured: true,
     toolBadge: 'Controlled AI Support Assistant',
-    toolHighlight: 'A branded support assistant architecture with a controlled markdown knowledge base, server-side OpenAI endpoint, safe fallback responses, WhatsApp/contact escalation, transcript export, mobile-first UI, Render-ready deployment and Etsy-ready product packaging.',
+    toolHighlight: 'A branded support assistant architecture with a controlled markdown knowledge base, server-side OpenAI endpoint, safe fallback responses, WhatsApp/contact escalation, transcript export, mobile-first UI, Render-ready deployment and digital product packaging.',
     features: [
       'Branded AI chat widget',
       'Controlled company knowledge base',
@@ -314,7 +307,7 @@ export const projects: Project[] = [
       'Mobile-first interface',
       'Portfolio integration',
       'Render-ready backend',
-      'Etsy-ready product package',
+      'Digital product packaging',
     ],
     caseStudy: {
       methodology: 'Built as a portfolio-safe AI support assistant template with a static frontend, a Node.js/Express backend and editable markdown knowledge docs. Business-specific answers are grounded in the knowledge base instead of private memory or hidden client content.',
@@ -337,7 +330,6 @@ export const projects: Project[] = [
     description: 'A Deriv partner launchpad with a public RSI Eclipse practice desk: fifteen volatility markets, six timeframes, and a scan grid anyone can watch on demo funds. Still a rebrandable affiliate funnel with risk disclosure — now with a live artefact instead of a stale screenshot.',
     tags: ['Affiliate Funnel', 'Live Demo Desk', 'RSI', 'React', 'TypeScript', 'Vite', 'Data Visualisation', 'Risk Disclosure'],
     liveUrl: 'https://iederees-create.github.io/deriv-affiliate-launchpad-template/lab',
-    // Etsy URL intentionally omitted: product listing is pending and must not use a fake or generic Etsy URL.
     ...projectMedia('trading-affiliate', 'Trading Affiliate Website Template / Deriv Partner Affiliate Launchpad'),
     coverImage: `${import.meta.env.BASE_URL}projects/trading-affiliate/rsi-eclipse-cover.svg`,
     galleryImages: [
@@ -389,7 +381,6 @@ export const projects: Project[] = [
     description: 'A privacy-first business intelligence web application that transforms CSV sales, customer and review data into interactive dashboards, customer segments, sentiment insights, forecasts, scenario plans and downloadable management reports.',
     tags: ['React', 'TypeScript', 'Python', 'Pandas', 'D3', 'Data Visualisation', 'Machine Learning', 'Analytics', 'Apache Airflow', 'Data Engineering'],
     liveUrl: 'https://iederees-create.github.io/insightforge-business-analytics-dashboard/',
-    etsyUrl: 'https://www.etsy.com/listing/4536792669',
     featured: true,
     toolBadge: 'Privacy-First, Fully Client-Side',
     toolHighlight: 'Every calculation — CSV parsing, customer segmentation, sentiment scoring, forecasting and report generation — runs locally in the browser. No sales, customer or review data is ever uploaded to a server.',
@@ -464,7 +455,6 @@ export const projects: Project[] = [
     description: 'An academically responsible Python and Pandas learning toolkit that helps students design, analyse and explain financial-access research using demographic data, institution locations, interactive maps and transparent statistical models.',
     tags: ['Python', 'Pandas', 'Jupyter', 'Census API', 'Leaflet', 'Statistics', 'Data Visualisation', 'Geospatial Analysis'],
     liveUrl: 'https://iederees-create.github.io/bank-desert-analysis-student-lab/',
-    etsyUrl: 'https://www.etsy.com/listing/4537098414',
     featured: true,
     toolBadge: 'Privacy-First, Fully Client-Side',
     toolHighlight: 'A static, client-only single-page app — CSV parsing, the Financial Access Score, and every Statistics Lab calculation run in the student\'s browser. Nothing is sent to a server, because there isn\'t one.',
@@ -526,7 +516,6 @@ export const projects: Project[] = [
     description: 'A premium lead-generation website template for tiling contractors and flooring specialists, featuring an interactive Tile Project Planner, quantity estimator, structured quote summaries, WhatsApp handoff, responsive design and simple business customisation.',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'Local SEO', 'Lead Generation', 'Tile Calculator'],
     liveUrl: 'https://iederees-create.github.io/tableview-tiling-ct-ct/',
-    etsyUrl: 'https://www.etsy.com/listing/4536569497',
     featured: true,
     toolBadge: 'Interactive Tile Project Planner',
     toolHighlight: 'The Tile Project Planner is an original 8-step calculator: visitors enter their room measurements and tile size, choose a layout, and get an instant area/tile/box/cost estimate with indicative material guidance — then send a structured quote request via WhatsApp or email.',
@@ -576,7 +565,6 @@ export const projects: Project[] = [
     description: 'A premium lead-generation website template for builders and renovation contractors, featuring an interactive Renovation Scope & Budget Planner, structured quote summaries, configurable assumptions, responsive design and WhatsApp or email quote handoff.',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'Local SEO', 'Lead Generation', 'Quote Planner', 'Accessibility'],
     liveUrl: 'https://iederees-create.github.io/southern-suburbs-builders-ct/',
-    etsyUrl: 'https://www.etsy.com/listing/4537523196',
     featured: true,
     toolBadge: 'Renovation Scope & Budget Planner',
     toolHighlight: 'Visitors define their project (type, dimensions, finish level, trades, site access, occupancy) and get an instant preliminary scope, complexity indicator, configurable budget range, trade checklist, photo checklist and structured summary — with an explicit-confirmation step before any WhatsApp or email message is sent.',
@@ -640,7 +628,6 @@ export const projects: Project[] = [
     description: 'A premium website template for laser cutting, engraving, signage and custom fabrication businesses, featuring an interactive Laser Cut & Engraving Quote Planner, material and file-readiness checklists, structured quote summaries, responsive design and WhatsApp or email handoff.',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'Local SEO', 'Quote Planner', 'Accessibility', 'GitHub Pages'],
     liveUrl: 'https://iederees-create.github.io/precision-laser-works-template/',
-    etsyUrl: 'https://www.etsy.com/listing/4537642227',
     featured: true,
     toolBadge: 'Laser Cut & Engraving Quote Planner',
     toolHighlight: 'Visitors choose a service type and material, enter thickness, dimensions (mm/cm/m/inches) and quantity, and get an instant material area, complexity indicator, service checklist, file-preparation checklist, and a configurable preliminary budget range — with an explicit-confirmation step before any WhatsApp or email message is sent.',
@@ -713,7 +700,6 @@ export const projects: Project[] = [
     description: 'A conversion-focused website template for pest-control companies, exterminators and termite specialists, featuring service presentation, quote-request flows, WhatsApp contact, mobile-first design and simple business customisation.',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'Local SEO', 'Lead Generation', 'Pest Control'],
     liveUrl: 'https://iederees-create.github.io/westlake-pest-control-template/',
-    etsyUrl: 'https://www.etsy.com/listing/4536200319',
     featured: true,
     toolBadge: 'Quote Request Flow',
     toolHighlight: 'A mobile-first pest-control template with service presentation, quote request validation, WhatsApp handoff, theme presets, and one-file business configuration for fast rebrands.',
@@ -760,7 +746,6 @@ export const projects: Project[] = [
     description: 'A premium React website template for wellness studios, skincare businesses and beauty practitioners, featuring an interactive consultation finder, treatment presentation, booking flows, responsive design and central business customisation.',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Responsive Design', 'Local SEO', 'Lead Generation'],
     liveUrl: 'https://iederees-create.github.io/vitality-wellness-claremont-ct/',
-    etsyUrl: 'https://www.etsy.com/listing/4536353299',
     featured: true,
     coverImage: `${import.meta.env.BASE_URL}projects/vitality-wellness/cover.webp`,
     previewVideoMp4: `${import.meta.env.BASE_URL}projects/vitality-wellness/preview.mp4`,
@@ -805,7 +790,6 @@ export const projects: Project[] = [
     description: 'Premium service business landing page engineered for local visibility, featuring optimized client onboarding paths.',
     tags: ['React', 'Tailwind', 'Vite'],
     liveUrl: 'https://iederees-create.github.io/summit-painting-ct-ct/',
-    // etsyUrl removed - see PORTFOLIO-ETSY-LINK-AUDIT.md
     ...projectMedia('summit-painting', 'Summit Painting CT'),
     featured: true,
   },
@@ -815,7 +799,6 @@ export const projects: Project[] = [
     description: 'Elegant boutique beauty salon application showcasing creative portfolios, service menus, and modern interactive touchpoints.',
     tags: ['TypeScript', 'Tailwind CSS', 'UI/UX'],
     liveUrl: 'https://iederees-create.github.io/amore-nails-ct/',
-    // etsyUrl removed - see PORTFOLIO-ETSY-LINK-AUDIT.md
     ...projectMedia('amore-nails', 'Amore Nails CT'),
     featured: true,
   },
@@ -825,7 +808,6 @@ export const projects: Project[] = [
     description: 'Highly visual digital showroom tailored for modern salon styling branding and clean presentation workflows.',
     tags: ['React', 'Vite', 'Responsive Layout'],
     liveUrl: 'https://iederees-create.github.io/pixel-perfect-hair/',
-    // etsyUrl removed - see PORTFOLIO-ETSY-LINK-AUDIT.md
     ...projectMedia('pixel-perfect-hair', 'Pixel Perfect Hair'),
   },
   {
@@ -834,7 +816,6 @@ export const projects: Project[] = [
     description: 'A premium conversion-focused website template for aesthetic clinics, skincare studios and beauty practitioners, featuring treatment presentation, online enquiry flows, WhatsApp booking, mobile-first design and simple business customisation.',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'Local SEO', 'Beauty Business'],
     liveUrl: 'https://iederees-create.github.io/zen-skin-studio-template/',
-    etsyUrl: 'https://www.etsy.com/listing/4536125418',
     ...projectMedia('zen-skin-studio', 'Zen Skin Studio Website Template'),
     featured: true,
   },
@@ -844,7 +825,6 @@ export const projects: Project[] = [
     description: 'Conversion-driven emergency dispatch and routing hub optimized for high performance and clean visual hierarchy.',
     tags: ['React', 'SEO Framework', 'Tailwind'],
     liveUrl: 'https://iederees-create.github.io/acme-plumbing-claremont-ct/',
-    // etsyUrl removed - see PORTFOLIO-ETSY-LINK-AUDIT.md
     ...projectMedia('acme-plumbing', 'Acme Plumbing Claremont'),
   },
   {
@@ -853,7 +833,6 @@ export const projects: Project[] = [
     description: 'Polished commercial service application focusing on interactive quotes and premium glass components.',
     tags: ['TypeScript', 'Vite', 'Components'],
     liveUrl: 'https://iederees-create.github.io/window-wizards-ct-ct/',
-    // etsyUrl removed - see PORTFOLIO-ETSY-LINK-AUDIT.md
     ...projectMedia('window-wizards', 'Window Wizards CT'),
   },
   {
@@ -862,7 +841,6 @@ export const projects: Project[] = [
     description: 'Heavyweight construction enterprise portal designed to showcase multi-stage real estate developments and scale.',
     tags: ['React', 'Production Build', 'Tailwind'],
     liveUrl: 'https://iederees-create.github.io/first-choice-construction-ct/',
-    // etsyUrl removed - see PORTFOLIO-ETSY-LINK-AUDIT.md
     ...projectMedia('first-choice-construction', 'First Choice Construction'),
     featured: true,
   },
@@ -872,7 +850,6 @@ export const projects: Project[] = [
     description: 'A modular, backend-ready portfolio ecosystem designed for high-tier digital creators to manage brand partnerships and media grids.',
     tags: ['Component Driven', 'Supabase Ready', 'Responsive UI'],
     liveUrl: 'https://iederees-create.github.io/creator-hub-template/',
-    // etsyUrl removed - see PORTFOLIO-ETSY-LINK-AUDIT.md
     ...projectMedia('creator-hub', 'Creator Hub Pro Template'),
     featured: true,
   },
@@ -882,7 +859,6 @@ export const projects: Project[] = [
     description: 'Stunning artistic branding workspace focused on visual design aesthetics, layout assets, and sign production.',
     tags: ['UI/UX Design', 'Vite', 'Tailwind'],
     liveUrl: 'https://iederees-create.github.io/aura-signs/',
-    // etsyUrl removed - see PORTFOLIO-ETSY-LINK-AUDIT.md
     ...projectMedia('aura-signs', 'Aura Signs'),
   },
   {
@@ -891,7 +867,6 @@ export const projects: Project[] = [
     description: 'Clean learning management index and appointment hub designed for modern educational structures and smooth navigation.',
     tags: ['TypeScript', 'React', 'Data Visuals'],
     liveUrl: 'https://iederees-create.github.io/fluent-path-tutoring/',
-    // etsyUrl removed - see PORTFOLIO-ETSY-LINK-AUDIT.md
     ...projectMedia('fluent-path', 'Fluent Path Tutoring'),
   },
   {
@@ -900,7 +875,6 @@ export const projects: Project[] = [
     description: 'A working Excel and Google Sheets workbook for trade and home-service businesses, with one pre-built tab per trade (pest control, tiling, laser cutting, exterior cleaning, construction) and live formulas that calculate Subtotal, Discount, Tax and TOTAL DUE automatically.',
     tags: ['Excel', 'Google Sheets', 'Formulas', 'Trade Business', 'Digital Product'],
     liveUrl: 'https://iederees-create.github.io/trade-quote-estimate-calculator/',
-    // No etsyUrl - Etsy draft creation is currently blocked by an invalid API key on the live shop (see docs/CATALOGUE_AUDIT_2026-08-25.md). Do not add a placeholder link - see PORTFOLIO-ETSY-LINK-AUDIT.md.
     coverImage: `${import.meta.env.BASE_URL}projects/trade-quote-calculator/01-cover.png`,
     mediaAlt: 'Trade Business Quote & Estimate Calculator workbook showing a real Pest Control quote tab with automatically calculated totals',
     galleryImages: [
@@ -929,7 +903,6 @@ export const projects: Project[] = [
     description: 'A working spreadsheet toolkit that checks Etsy listing titles and tags against Etsy\'s real character limits, flags duplicate tags automatically, ranks keyword research by a calculated priority score, and produces one live listing-readiness score out of 100.',
     tags: ['Excel', 'Google Sheets', 'Formulas', 'Etsy SEO', 'Digital Product'],
     liveUrl: 'https://iederees-create.github.io/etsy-seller-seo-toolkit/',
-    // No etsyUrl - Etsy draft creation is currently blocked by an invalid API key on the live shop (see docs/CATALOGUE_AUDIT_2026-08-25.md). Do not add a placeholder link - see PORTFOLIO-ETSY-LINK-AUDIT.md.
     coverImage: `${import.meta.env.BASE_URL}projects/etsy-seller-seo-toolkit/01-cover.png`,
     mediaAlt: 'Etsy Seller SEO & Listing-Optimization Toolkit showing the Title & Tag Checker catching an over-length tag and duplicate tags',
     galleryImages: [
@@ -955,7 +928,6 @@ export const projects: Project[] = [
     description: 'A real, deployable website template for Airbnb/VRBO and short-term-rental hosts - not a Canva PDF. One mobile-friendly page covers check-in/check-out, WiFi, house rules, local recommendations, emergency contacts and an accessible FAQ accordion, fully rebrandable through a single config file.',
     tags: ['HTML/CSS/JS', 'Accessibility', 'Static Site', 'Short-Term Rental', 'Digital Product'],
     liveUrl: 'https://iederees-create.github.io/airbnb-guest-welcome-guide-template/',
-    // No etsyUrl - Etsy draft creation is currently blocked by an invalid API key on the live shop (see docs/CATALOGUE_AUDIT_2026-08-25.md). Do not add a placeholder link - see PORTFOLIO-ETSY-LINK-AUDIT.md.
     coverImage: `${import.meta.env.BASE_URL}projects/guest-welcome-guide/01-cover.png`,
     mediaAlt: 'Digital Guest Welcome Guide showing the real mobile check-in page for The Harbourview Cottage demo property',
     galleryImages: [
@@ -984,7 +956,6 @@ export const projects: Project[] = [
     description: 'A reusable landing-page kit that turns an existing booking link (Calendly, Square Appointments, Acuity, SimplyBook.me and similar) into a real, mobile-friendly page - built after seeing the same request in a freelance job post. Three variants (barber/salon, consultant/coach, local service) share one render engine, plus an in-browser customiser that previews live and downloads a finished, self-contained page. No account, install, or booking backend of its own.',
     tags: ['HTML/CSS/JS', 'Accessibility', 'Static Site', 'Booking', 'Digital Product'],
     liveUrl: 'https://iederees-create.github.io/booking-landing-page-kit/',
-    // No etsyUrl - listing exists only as an unpublished Etsy draft pending owner review. See PORTFOLIO-ETSY-LINK-AUDIT.md.
     coverImage: `${import.meta.env.BASE_URL}projects/booking-landing-page-kit/01-cover.png`,
     mediaAlt: 'Booking Landing Page Kit barber/salon demo page showing the booking button, services and pricing',
     galleryImages: [
@@ -1044,6 +1015,7 @@ export default function WorkPage() {
           <Layers size={13} /> Work · {projects.length} projects
         </p>
         <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">Selected work</h1>
+          <p className="mt-3 text-sm text-slate-300">These are examples of client work, prototypes and tools, not sites for sale. If you like a design or feature, ask for a new build for your business.</p>
         <p className="mt-4 text-lg leading-relaxed text-slate-400">
           Websites, templates, quote calculators and data tools. Filter by type or technology, then open a project for its case study, tech stack and links.
         </p>

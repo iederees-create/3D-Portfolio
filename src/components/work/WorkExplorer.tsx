@@ -23,7 +23,6 @@ export default function WorkExplorer({ projects, slugOf }: Props) {
   const [techs, setTechs] = useState<string[]>([]);
   const [onlyCaseStudy, setOnlyCaseStudy] = useState(false);
   const [onlyGallery, setOnlyGallery] = useState(false);
-  const [onlyTemplate, setOnlyTemplate] = useState(false);
   const [sort, setSort] = useState<SortKey>('featured');
   const [showAllTech, setShowAllTech] = useState(false);
 
@@ -51,17 +50,16 @@ export default function WorkExplorer({ projects, slugOf }: Props) {
       if (techs.length > 0 && !techs.every((t) => i.tech.includes(t))) return false;
       if (onlyCaseStudy && !i.project.caseStudy) return false;
       if (onlyGallery && !hasGallery(i.project)) return false;
-      if (onlyTemplate && !i.project.etsyUrl) return false;
       if (q && !q.split(/\s+/).every((word) => i.text.includes(word))) return false;
       return true;
     });
     if (sort === 'az') return [...list].sort((a, b) => a.project.title.localeCompare(b.project.title));
     // "Featured first" keeps the original curated order but lifts featured items.
     return [...list].sort((a, b) => Number(Boolean(b.project.featured)) - Number(Boolean(a.project.featured)));
-  }, [indexed, query, category, techs, onlyCaseStudy, onlyGallery, onlyTemplate, sort]);
+  }, [indexed, query, category, techs, onlyCaseStudy, onlyGallery, sort]);
 
   const activeFilterCount =
-    (category !== 'All' ? 1 : 0) + techs.length + (onlyCaseStudy ? 1 : 0) + (onlyGallery ? 1 : 0) + (onlyTemplate ? 1 : 0) + (query.trim() ? 1 : 0);
+    (category !== 'All' ? 1 : 0) + techs.length + (onlyCaseStudy ? 1 : 0) + (onlyGallery ? 1 : 0) + (query.trim() ? 1 : 0);
 
   function clearAll() {
     setQuery('');
@@ -69,7 +67,6 @@ export default function WorkExplorer({ projects, slugOf }: Props) {
     setTechs([]);
     setOnlyCaseStudy(false);
     setOnlyGallery(false);
-    setOnlyTemplate(false);
   }
 
   // The open case study lives in the URL (?project=slug) so it can be shared and survives refresh.
@@ -179,7 +176,6 @@ export default function WorkExplorer({ projects, slugOf }: Props) {
           {[
             { label: 'Has case study', value: onlyCaseStudy, set: setOnlyCaseStudy },
             { label: 'Has screenshot gallery', value: onlyGallery, set: setOnlyGallery },
-            { label: 'Template for sale on Etsy', value: onlyTemplate, set: setOnlyTemplate },
           ].map(({ label, value, set }) => (
             <label key={label} className="flex cursor-pointer items-center gap-2 text-sm text-slate-300">
               <input type="checkbox" checked={value} onChange={(e) => set(e.target.checked)} className="h-4 w-4 rounded border-white/20 bg-black/30 accent-[var(--color-primary-500)]" />

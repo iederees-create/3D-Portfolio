@@ -53,14 +53,7 @@ export default function SiteHeader() {
             <a href="https://youtube.com/channel/uc3cd_ossaxmwdtvfvxgxwgw" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-white transition-colors"><Youtube size={16} /></a>
           </div>
           <ThemePicker />
-          <a
-            href="https://nextgenwebs.etsy.com"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden lg:flex text-xs font-semibold tracking-wide text-slate-300 hover:text-white transition-colors"
-          >
-            Templates
-          </a>
+          <Link to="/services/" className="hidden lg:flex text-xs font-semibold text-slate-300 hover:text-white">Services &amp; Pricing</Link>
           <a
             href={`${BASE}#contact`}
             className="px-6 py-2.5 bg-white text-black text-xs font-bold tracking-wide rounded-full hover:bg-slate-200 transition-colors"

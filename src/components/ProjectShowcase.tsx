@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, ExternalLink, Pause, Play, ShoppingBag, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ExternalLink, Pause, Play, X } from 'lucide-react'
 import { isInternalProjectUrl, toRouterPath } from '../lib/site'
 import DeviceShowcase3D from './DeviceShowcase3D'
 
@@ -27,7 +27,6 @@ interface ProjectShowcaseProps {
   /** Optional detailed case-study breakdown (methodology, tooling, challenges, privacy, test results). */
   caseStudy?: ProjectCaseStudy
   liveUrl: string
-  etsyUrl?: string
 }
 
 /**
@@ -51,7 +50,6 @@ export function ProjectShowcase({
   toolHighlight,
   caseStudy,
   liveUrl,
-  etsyUrl,
 }: ProjectShowcaseProps) {
   const hasVideo = Boolean(previewVideoMp4 || previewVideoWebm)
   const slideCount = galleryImages.length + (hasVideo ? 1 : 0)
@@ -281,16 +279,6 @@ export function ProjectShowcase({
                 className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 px-4 py-2.5 text-sm font-medium text-white transition-colors"
               >
                 <ExternalLink size={15} /> View Live Demo
-              </a>
-            )}
-            {etsyUrl && (
-              <a
-                href={etsyUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/20 px-4 py-2.5 text-sm font-medium text-orange-300 transition-colors"
-              >
-                <ShoppingBag size={15} /> Buy on Etsy
               </a>
             )}
           </div>

@@ -76,8 +76,18 @@ const sitemapUrls = [
   'blog/',
   'contact/',
   'credentials/',
+  'services/',
   'services/qa-operations-review/'
 ];
+
+const servicesOutPath = path.join(distDir, 'services', 'index.html');
+ensureDirectoryExistence(servicesOutPath);
+fs.writeFileSync(servicesOutPath, generateHtml(
+  'services/',
+  'Services & Pricing | NextGenWebs',
+  'Request a website and marketing audit or a custom quote from NextGenWebs.',
+  ''
+));
 
 const servicePath = 'services/qa-operations-review/';
 const serviceHtml = generateHtml(servicePath, 'QA & Operations Review Service | NextGenWebs', 'Evidence-led website QA, workflow reviews, data-quality checks, SOP documentation, defect tracking, release readiness and operational reporting.', 'projects/qa-operations/cover.svg');

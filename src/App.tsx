@@ -15,6 +15,7 @@ import { useAnalytics } from './hooks/useAnalytics';
 // Pages: Home loads eagerly; every other route is split into its own chunk so the
 // three.js / physics libraries only download where a page actually uses them.
 import HomePage from './pages/HomePage';
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const WorkPage = lazy(() => import('./pages/WorkPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const DevelopmentPage = lazy(() => import('./pages/DevelopmentPage'));
@@ -75,6 +76,7 @@ function ScrollToTop() {
 // so links never just vanish without a mobile fallback.
 const navLinks = [
   { to: '/',             label: 'Home' },
+  { to: '/services/',    label: 'Services & Pricing' },
   { to: '/work',         label: 'Work' },
   { to: '/credentials',  label: 'Credentials' },
   { to: '/contact',      label: 'Contact' },
@@ -240,7 +242,7 @@ function Footer() {
           <Link to="/about" className={linkClass}>About</Link>
           <Link to="/blog" className={linkClass}>Blog</Link>
           <Link to="/development/" className={linkClass}>Build journal</Link>
-          <a href="https://nextgenwebs.etsy.com" target="_blank" rel="noreferrer" className={linkClass}>Templates (Etsy)</a>
+          <Link to="/services/" className={linkClass}>Services &amp; Pricing</Link>
         </nav>
 
         <div className="flex items-center gap-4">
@@ -263,6 +265,7 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageWrapper><HomePage /></PageWrapper>} />
+        <Route path="/services" element={<PageWrapper><ServicesPage /></PageWrapper>} />
         <Route path="/work" element={<PageWrapper><WorkPage /></PageWrapper>} />
         <Route path="/work/:slug" element={<PageWrapper><ProjectPage /></PageWrapper>} />
         <Route path="/projects/qualified-lead-research" element={<PageWrapper><LeadResearchProjectPage /></PageWrapper>} />

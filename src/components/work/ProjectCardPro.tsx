@@ -1,7 +1,7 @@
 import { forwardRef, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, BookOpenCheck, Check, ExternalLink, ShoppingBag, Star } from 'lucide-react';
+import { ArrowUpRight, BookOpenCheck, Check, ExternalLink, Star } from 'lucide-react';
 import type { Project } from '../../pages/WorkPage';
 import { ProjectMedia } from '../ProjectMedia';
 import { isInternalProjectUrl, toRouterPath } from '../../lib/site';
@@ -136,17 +136,6 @@ const ProjectCardPro = forwardRef<HTMLDivElement, Props>(function ProjectCardPro
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
               >
                 Live site <ExternalLink size={12} />
-              </a>
-            )}
-            {project.etsyUrl && (
-              <a
-                href={project.etsyUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/20 bg-orange-400/10 px-3.5 py-2 text-xs font-semibold text-orange-300 transition-colors hover:bg-orange-400/20"
-                title="Buy this template on Etsy"
-              >
-                <ShoppingBag size={12} /> {project.etsyCtaLabel ?? 'Template'}
               </a>
             )}
           </div>

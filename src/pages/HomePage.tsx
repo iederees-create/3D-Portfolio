@@ -9,6 +9,7 @@ import {
   Globe2,
   Mail,
   MapPin,
+  Megaphone,
   MessageCircle,
   Monitor,
 } from 'lucide-react';
@@ -16,6 +17,7 @@ import MagneticButton from '../components/MagneticButton';
 import HeroVisual from '../components/HeroVisual';
 import Reveal from '../components/Reveal';
 import TechShowcase from '../components/TechShowcase';
+import MarketingProof from '../components/MarketingProof';
 import SEO from '../components/SEO';
 import {
   PROFILE_IMAGE_ALT,
@@ -44,9 +46,14 @@ const services = [
     text: 'Interactive planners and booking pages that collect the job details up front, so enquiries arrive ready to quote.',
   },
   {
+    icon: Megaphone,
+    title: 'Marketing & content',
+    text: 'Content planning, campaign landing pages and search basics that give customers a reason to visit and a clear next step.',
+  },
+  {
     icon: BarChart3,
-    title: 'Dashboards & data tools',
-    text: 'Turn spreadsheets and CSV exports into simple dashboards and reports that make the numbers easy to act on.',
+    title: 'Automation & dashboards',
+    text: 'Save time on repetitive work and turn your spreadsheets into reports you can act on.',
   },
 ];
 
@@ -74,8 +81,8 @@ export default function HomePage() {
   return (
     <>
       <SEO
-        title="Iederees Francis | Freelance Web Developer in Cape Town"
-        description="Freelance web developer in Cape Town, available for projects locally and remotely. Websites, quote calculators, booking pages and dashboards for small businesses. Get a free quote."
+        title="NextGenWebs | Websites & Marketing in Cape Town"
+        description="Websites, marketing and automation for small businesses in Cape Town and remotely. Request a website and marketing audit or get a custom quote."
         path=""
         ogImage={featuredWork[0]?.coverImage}
         ogImageAlt={featuredWork[0]?.mediaAlt}
@@ -84,10 +91,10 @@ export default function HomePage() {
           {JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'ProfessionalService',
-            name: 'Iederees Francis — Freelance Web Developer',
+            name: 'NextGenWebs — Websites & Marketing',
             url: 'https://iederees-create.github.io/3D-Portfolio/',
             description:
-              'Freelance web developer in Cape Town building websites, quote calculators, booking pages and dashboards for small businesses, locally and remotely.',
+              'NextGenWebs builds websites, marketing workflows and business tools for small businesses in Cape Town and remotely.',
             areaServed: ['Cape Town', 'South Africa', 'Remote'],
             email: EMAIL,
             founder: {
@@ -97,7 +104,7 @@ export default function HomePage() {
               url: 'https://iederees-create.github.io/3D-Portfolio/about/',
             },
             image: PROFILE_IMAGE_URL,
-            sameAs: [LINKEDIN_URL, 'https://nextgenwebs.etsy.com'],
+            sameAs: [LINKEDIN_URL, "https://www.instagram.com/nextgenerationwebdevs/"],
           })}
         </script>
       </SEO>
@@ -123,31 +130,31 @@ export default function HomePage() {
             </div>
 
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary-300">
-              Iederees Francis · Freelance web developer
+              NextGenWebs · by Iederees Francis
             </p>
             <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.04] tracking-[-0.02em] text-white sm:text-5xl lg:text-7xl">
-              Websites that turn visitors into <span className="gradient-text">customers.</span>
+              Websites and marketing for <span className="gradient-text">small businesses.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">
-              I build clear, mobile-friendly websites, quote calculators and booking pages for small businesses. Based in Cape Town, working with local businesses in person and with remote clients anywhere.
+              I build websites that make it easy to enquire, book or apply, and help you get the right people to them. Based in Cape Town, working locally and remotely.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <MagneticButton>
                 <Link
-                  to="/contact"
+                  to="/services/"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-bold tracking-wide text-black shadow-xl transition-colors hover:bg-slate-200"
                 >
-                  Get a free quote <ArrowRight size={16} />
+                  View packages <ArrowRight size={16} />
                 </Link>
               </MagneticButton>
               <MagneticButton>
-                <a
-                  href={HIRE_MAILTO}
+                <Link
+                  to="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-4 text-sm font-bold tracking-wide text-white transition-colors hover:bg-white/10"
                 >
-                  <Mail size={16} /> Hire me for your project
-                </a>
+                  <MessageCircle size={16} /> Get a custom quote
+                </Link>
               </MagneticButton>
             </div>
 
@@ -167,9 +174,9 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-300">What I do</p>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Three ways I can help your business.</h2>
+            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">How I can help your business.</h2>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {services.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 0.08} className="h-full">
                 <div className="group h-full rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary-400/40 hover:bg-white/[0.06] hover:shadow-xl hover:shadow-black/30 motion-reduce:transform-none">
@@ -183,12 +190,14 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-8">
-            <Link to="/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-primary-300">
-              Tell me about your project <ArrowRight size={15} />
+            <Link to="/services/" className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-primary-300">
+              See services &amp; pricing <ArrowRight size={15} />
             </Link>
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-7xl px-6 py-8"><MarketingProof /></div>
 
       {/* ── Featured work ── */}
       <section className="px-6 py-16 sm:py-20">
