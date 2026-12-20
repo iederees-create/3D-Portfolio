@@ -20,14 +20,15 @@ const outline = 'inline-flex items-center justify-center gap-2 rounded-xl border
 
 export default function ServicesPage() {
   const checkout = getAuditCheckout();
-  const auditRequest = "Hi Iederees, I'd like to request a Website & Marketing Audit. Please share the price, next available start date and turnaround.";
+  const auditRequest = "Hi Iederees, I'd like to request a Website & Marketing Audit. Please share the next available start date, turnaround and payment steps.";
   const brief = "Hi Iederees, I've paid for the Website & Marketing Audit.\nPayment reference:\nWebsite:\nMain marketing channel or profile link:\nWhat I'd most like to improve:";
   const custom = "Hi Iederees, I'd like a quote from NextGenWebs.\nWhat I need:\nIdeal deadline:\nWebsite or business name:";
+  const kickoffRequest = "Hi Iederees, I'd like to request the R750 paid Project Kickoff. Please confirm your availability and payment steps.";
   const customSubject = 'NextGenWebs custom project quote';
   const price = checkout && new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR' }).format(checkout.priceZar);
   const steps = checkout
     ? ['Pay using the secure payment page.', 'Send the short brief and your payment reference.', 'I confirm receipt and send you a delivery date.', 'I send your written audit and priority list.']
-    : ['Request the price and next available slot.', 'If you’re happy to proceed, I send a payment link.', 'Send a short brief after paying. I confirm receipt and your delivery date.', 'I send your written audit and priority list.'];
+    : ['Request the next available slot.', 'If you’re happy to proceed, I confirm how to pay.', 'Send a short brief after paying. I confirm receipt and your delivery date.', 'I send your written audit and priority list.'];
 
   return (
     <>
@@ -46,7 +47,8 @@ export default function ServicesPage() {
             <p className="text-xs font-bold uppercase tracking-widest text-blue-700">One-time service</p>
             <h2 className="mt-2 text-2xl font-bold text-slate-950 sm:text-3xl">{auditTitle}</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-700">Find out where people get stuck between discovering your business and sending an enquiry.</p>
-                        <p className="mt-4 inline-block rounded-lg bg-blue-50 px-3 py-2 text-sm font-bold text-slate-950">{price ?? 'Price and turnaround confirmed before payment'}</p>
+                        <p className="mt-4 inline-block rounded-lg bg-blue-50 px-3 py-2 text-sm font-bold text-slate-950">{price ?? 'R950 once-off'}</p>
+            {!checkout && <p className="mt-2 text-sm text-slate-700">Online payment is not available yet. Request the audit and I’ll confirm availability and payment steps.</p>}
             <ul className="my-5 space-y-3 text-sm leading-relaxed text-slate-700">
               {auditOutputs.map((output) => (
                 <li key={output} className="flex gap-2"><Check size={17} className="mt-0.5 shrink-0 text-blue-700" aria-hidden />{output}</li>
@@ -87,11 +89,22 @@ export default function ServicesPage() {
                 <div key={name}><dt className="font-semibold text-slate-950">{name}</dt><dd className="mt-1 text-slate-700">{description}</dd></div>
               ))}
             </dl>
+            <dl className="my-5 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
+              <div className="flex flex-wrap justify-between gap-x-3"><dt>One-page website</dt><dd className="font-bold">From R3,500</dd></div>
+              <div className="flex flex-wrap justify-between gap-x-3"><dt>Small business website (up to 5 pages)</dt><dd className="font-bold">From R5,500</dd></div>
+            </dl>
+            <p className="mb-3 text-sm leading-relaxed text-slate-700">Custom features, automation and ongoing marketing are quoted separately. Domain, hosting and support are confirmed separately.</p>
             <p className="text-sm leading-relaxed text-slate-700">We agree what’s included, the price and the timeline first. Once you accept the quote, a deposit books the work.</p>
             <div className="mt-4 grid gap-3 min-[520px]:flex min-[520px]:flex-wrap">
               <a href={whatsappLink(custom)} className={button}><MessageCircle size={16} aria-hidden /> Get a quote on WhatsApp</a>
               <a href={hireMailto(customSubject, custom)} className={outline}>Get a quote by email</a>
             </div>
+            <section aria-labelledby="project-kickoff" className="mt-6 border-t border-slate-200 pt-5">
+              <h3 id="project-kickoff" className="text-lg font-bold">Paid Project Kickoff <span className="text-blue-700">· R750</span></h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">Send a short brief after paying. I’ll review it, scope the work with you and send a written quote. If you go ahead, the R750 is credited towards the build.</p>
+              <p className="mt-2 text-sm text-slate-700">Online payment is not available yet. Request a kickoff for availability and payment steps.</p>
+              <a href={whatsappLink(kickoffRequest)} className={outline + ' mt-4'}><MessageCircle size={16} aria-hidden /> Request a kickoff</a>
+            </section>
           </section>
         </div>
 
