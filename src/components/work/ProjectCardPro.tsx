@@ -9,18 +9,20 @@ import { categoryShort, stackOf } from './workUtils';
 
 interface Props {
   project: Project;
+  slug: string;
   index: number;
   onOpen: () => void;
 }
 
 const MAX_STACK = 4;
 
-const ProjectCardPro = forwardRef<HTMLDivElement, Props>(function ProjectCardPro({ project, index, onOpen }, ref) {
+const ProjectCardPro = forwardRef<HTMLDivElement, Props>(function ProjectCardPro({ project, slug, index, onOpen }, ref) {
   const reduced = useReducedMotion();
   const cardRef = useRef<HTMLElement>(null);
   const stack = stackOf(project);
+  const visibleStack = project.dedicatedCaseStudy ? stack : stack.slice(0, MAX_STACK);
   const highlights = (project.features ?? []).slice(0, 2);
-  const hasCaseStudy = Boolean(project.caseStudy);
+  const hasCaseStudy = Boolean(project.caseStudy || project.dedicatedCaseStudy);
   const internal = isInternalProjectUrl(project.liveUrl);
 
   // Cursor-follow glow only: the card itself stays still so text remains easy to read.
@@ -103,17 +105,25 @@ const ProjectCardPro = forwardRef<HTMLDivElement, Props>(function ProjectCardPro
           )}
 
           <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tech stack">
-            {stack.slice(0, MAX_STACK).map((t) => (
+            {visibleStack.map((t) => (
               <li key={t} className="rounded-md border border-white/5 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-slate-400">
                 {t}
               </li>
             ))}
-            {stack.length > MAX_STACK && (
+            {!project.dedicatedCaseStudy && stack.length > MAX_STACK && (
               <li className="rounded-md px-2 py-0.5 font-mono text-[10px] text-slate-500">+{stack.length - MAX_STACK} more</li>
             )}
           </ul>
 
           <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+            {project.dedicatedCaseStudy ? (
+              <Link
+                to={`/work/${slug}/`}
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-black transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+              >
+                Case study <ArrowUpRight size={13} />
+              </Link>
+            ) : (
             <button
               type="button"
               onClick={onOpen}
@@ -121,7 +131,8 @@ const ProjectCardPro = forwardRef<HTMLDivElement, Props>(function ProjectCardPro
             >
               Case study <ArrowUpRight size={13} />
             </button>
-            {internal ? (
+            )}
+            {project.dedicatedCaseStudy ? null : internal ? (
               <Link
                 to={toRouterPath(project.liveUrl)}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
