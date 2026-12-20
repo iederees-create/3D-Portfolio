@@ -28,6 +28,8 @@ export interface Project {
   caseStudy?: ProjectCaseStudy;
   /** Clearly identify projects that are still being built, not deployed. */
   status?: 'In development';
+  /** Open a dedicated case-study page instead of the generic work modal. */
+  dedicatedCaseStudy?: boolean;
 }
 
 const catClass: Record<string, string> = {
@@ -374,6 +376,16 @@ export const projects: Project[] = [
         'Live GitHub Pages lab route and portfolio article are shareable with OG images',
       ],
     },
+  },
+  {
+    title: 'AI Trading Assistant',
+    category: 'AI / Web App / Support Automation',
+    description: 'A rule-based, human-supervised automation that turns a written strategy into testable code.',
+    tags: ['API Integration', 'Automation', 'Scheduling', 'Risk Logic', 'Data Logging'],
+    liveUrl: import.meta.env.BASE_URL + 'work/ai-trading-assistant/',
+    dedicatedCaseStudy: true,
+    coverImage: import.meta.env.BASE_URL + 'projects/ai-trading-assistant/cover.svg',
+    mediaAlt: 'Abstract chart and code illustration for the AI Trading Assistant project, not a results screenshot',
   },
   {
     title: 'InsightForge Business Analytics Studio',

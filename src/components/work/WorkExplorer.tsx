@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import type { Project } from '../../pages/WorkPage';
@@ -17,6 +17,7 @@ type SortKey = 'featured' | 'az';
 const PARAM = 'project';
 
 export default function WorkExplorer({ projects, slugOf }: Props) {
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
@@ -48,7 +49,7 @@ export default function WorkExplorer({ projects, slugOf }: Props) {
     const list = indexed.filter((i) => {
       if (category !== 'All' && i.project.category !== category) return false;
       if (techs.length > 0 && !techs.every((t) => i.tech.includes(t))) return false;
-      if (onlyCaseStudy && !i.project.caseStudy) return false;
+      if (onlyCaseStudy && !i.project.caseStudy && !i.project.dedicatedCaseStudy) return false;
       if (onlyGallery && !hasGallery(i.project)) return false;
       if (q && !q.split(/\s+/).every((word) => i.text.includes(word))) return false;
       return true;
@@ -76,12 +77,23 @@ export default function WorkExplorer({ projects, slugOf }: Props) {
 
   const open = useCallback(
     (slug: string) => {
+      const match = indexed.find((item) => item.slug === slug);
+      if (match?.project.dedicatedCaseStudy) {
+        navigate(`/work/${slug}/`);
+        return;
+      }
       const next = new URLSearchParams(params);
       next.set(PARAM, slug);
       setParams(next, { replace: false });
     },
-    [params, setParams],
+    [indexed, navigate, params, setParams],
   );
+
+  useEffect(() => {
+    if (opened?.project.dedicatedCaseStudy) {
+      navigate(`/work/${opened.slug}/`, { replace: true });
+    }
+  }, [navigate, opened]);
   const close = useCallback(() => {
     const next = new URLSearchParams(params);
     next.delete(PARAM);
@@ -200,7 +212,7 @@ export default function WorkExplorer({ projects, slugOf }: Props) {
         <motion.div layout className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filtered.map((i, idx) => (
-              <ProjectCardPro key={i.project.title} project={i.project} index={idx} onOpen={() => open(i.slug)} />
+              <ProjectCardPro key={i.project.title} project={i.project} slug={i.slug} index={idx} onOpen={() => open(i.slug)} />
             ))}
           </AnimatePresence>
         </motion.div>

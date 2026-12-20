@@ -25,6 +25,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const CredentialsPage = lazy(() => import('./pages/CredentialsPage'));
 const ProjectPage = lazy(() => import('./pages/ProjectPage'));
 const LeadResearchProjectPage = lazy(() => import('./pages/projects/LeadResearchProjectPage'));
+const AiTradingAssistantCaseStudyPage = lazy(() => import('./pages/projects/AiTradingAssistantCaseStudyPage'));
 const QAOperationsReviewPage = lazy(() => import('./pages/services/QAOperationsReviewPage'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 
@@ -267,6 +268,7 @@ function AnimatedRoutes() {
         <Route path="/" element={<PageWrapper><HomePage /></PageWrapper>} />
         <Route path="/services" element={<PageWrapper><ServicesPage /></PageWrapper>} />
         <Route path="/work" element={<PageWrapper><WorkPage /></PageWrapper>} />
+        <Route path="/work/ai-trading-assistant" element={<PageWrapper><AiTradingAssistantCaseStudyPage /></PageWrapper>} />
         <Route path="/work/:slug" element={<PageWrapper><ProjectPage /></PageWrapper>} />
         <Route path="/projects/qualified-lead-research" element={<PageWrapper><LeadResearchProjectPage /></PageWrapper>} />
         <Route path="/services/qa-operations-review" element={<PageWrapper><QAOperationsReviewPage /></PageWrapper>} />

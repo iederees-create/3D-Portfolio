@@ -8,6 +8,7 @@ import { SITE_URL } from '../lib/site';
 import { getArticleBySlug } from '../content/blog/articles';
 import { projectSlug, projects } from './WorkPage';
 import { isInternalProjectUrl, toRouterPath } from '../lib/site';
+import AiTradingAssistantCaseStudyPage from './projects/AiTradingAssistantCaseStudyPage';
 
 // ─── Contact constants ────────────────────────────────────
 const WHATSAPP = '27762851980';
@@ -141,6 +142,9 @@ function ProjectEnquiryCTA({ title }: { title: string }) {
 // ─── Page ─────────────────────────────────────────────────
 export default function ProjectPage() {
   const { slug = '' } = useParams<{ slug: string }>();
+  if (slug === 'ai-trading-assistant') {
+    return <AiTradingAssistantCaseStudyPage />;
+  }
   const project = projects.find((candidate) => projectSlug(candidate) === slug);
 
   if (!project) {
